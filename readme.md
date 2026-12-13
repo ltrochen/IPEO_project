@@ -1,11 +1,36 @@
-# Mapping Swiss Ecosystems from Aerial Images and Environmental Variables
+# Mapping Swiss Ecosystems with Deep Learning
 
-**Authors:** Dany Montandon, Loïc Trochen  
-**Section:** SIE  
-**Course:** Image Processing for Earth Observation  
-**Date:** November–December 2025 & January 2026  
+![Prediction correctness on the test set across Switzerland](figures/prediction_map.png)
+
+**EPFL, Image Processing for Earth Observation (ENV-540, Prof. Devis Tuia), Dec 2025 – Jan 2026**
+Team of 2: Dany Montandon, Loïc Trochen · Full report: [report.pdf](report.pdf)
+
+## In short
+Can we predict the ecosystem type (17 EUNIS classes) of any location in Switzerland
+from aerial images and environmental data? We trained and compared deep learning models
+on **16,925 locations**, using 50 cm swissIMAGE aerial photos and **48 SWECO25
+environmental variables** (climate, soil, vegetation, land use, hydrology).
+
+## What we did
+- Built and compared three model families in **PyTorch**: image-only CNNs (ResNet-18,
+  transfer learning, hypercolumns), tabular MLPs, and a **multimodal** image + tabular network
+- Used a geographic train/validation/test split (60/10/30) to avoid spatial autocorrelation
+- Tuned hyperparameters on validation macro-F1 (class imbalance) and evaluated on the held-out test set
+- Explained predictions with **permutation importance** by variable group and mapped errors in space
+
+## Key results
+- The tabular MLP performed best (validation accuracy ≈ 0.57, macro-F1 ≈ 0.56) and was also the cheapest to run
+- RGB images alone stayed below 0.47 macro-F1 and overfitted; adding images did not beat the tabular model
+- Vegetation and land-use variables carry most of the signal, followed by climate and soil
+- Errors are spread evenly across Switzerland and concentrate in transitional ecosystems such as grasslands
+
+## My contribution
+[TO CONFIRM] Co-designed the model comparison, analysed and interpreted the results, and co-wrote the report.
+Dany Montandon led the code implementation.
 
 ---
+
+# Technical documentation
 
 ## 1. Overview
 
