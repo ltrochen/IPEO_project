@@ -25,7 +25,7 @@ environmental variables** (climate, soil, vegetation, land use, hydrology).
 - Errors are spread evenly across Switzerland and concentrate in transitional ecosystems such as grasslands
 
 ## My contribution
-[TO CONFIRM] Co-designed the model comparison, analysed and interpreted the results, and co-wrote the report.
+Co-designed the model comparison, analysed and interpreted the results, and co-wrote the report.
 Dany Montandon led the code implementation.
 
 ---
